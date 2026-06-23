@@ -1,35 +1,50 @@
-// import Link from "next/link";
+import Link from "next/link";
 
-export default function AboutPage() {
+export default function About() {
   return (
-    <main className="mx-auto flex w-full max-w-[550px] flex-1 flex-col gap-4 px-6 py-12 md:mt-12">
-      <h1 className="font-bold" sr-only="About">About</h1>
+    <main className="mx-auto flex w-full max-w-[550px] h-svh items-center justify-center flex-1 flex-col gap-6 px-6 py-12">
+      <div className="flex flex-col gap-10">
+        <div className="flex flex-col md:items-end md:flex-row gap-3 md:gap-6">
+          <h1 className="flex gap-2 items-center font-semibold">
+            <span className="text-5xl text-blue-500">UI</span>
+            <span className="flex text-lg font-bold flex-col">
+              <span className="leading-5 text-green-600 dark:text-zinc-300">
+                DO
+              </span>
+              <span className="leading-5 text-red-600 dark:text-zinc-300">
+                DO
+              </span>
+            </span>
+          </h1>
+          <p className="font-medium text-zinc-600 dark:text-zinc-300">
+            A collection of interactive UI to build beautifully designed modern
+            apps powered by Tailwind CSS.
+          </p>
+        </div>
 
-      <p className="font-medium text-sm leading-5 text-zinc-700 dark:text-zinc-300">
-        uidodo (stylized as UI Dodo, pronounced “widodo” in Indonesian) is a
-        collection of interactive UI components built with JavaScript and styled
-        using Tailwind CSS, designed for creating modern, responsive
-        applications.
-      </p>
+        <nav className="flex flex-col gap-6">
+          <div className="aspect-video w-full rounded-2xl border bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700"></div>
+          <div className="flex p-1 my-4 pl-4 mx-auto md:mx-10 gap-10 rounded-full border border-zinc-300 dark:border-zinc-700 font-medium items-center justify-between text-nowrap">
+            Explore the components
+            <Link
+              href="/components"
+              className="rounded-full px-2.5 py-1 bg-blue-400 text-white text-center"
+            >
+              Components
+            </Link>
+          </div>
 
-      <p className="font-medium text-sm leading-5 text-zinc-700 dark:text-zinc-300">
-        Provides reusable, composable elements that emphasize interaction,
-        motion, and clean design, helping bridge the gap between design and
-        development.
-      </p>
-
-      <p className="font-medium text-sm leading-5 text-zinc-700 dark:text-zinc-300">
-        The name combines UI, Do, and Do, reflecting an iterative philosophy of
-        continuously building and refining interfaces until they achieve
-        clarity, usability, and visual balance.
-      </p>
-
-      {/* <Link
-        href="/"
-        className="mt-2 w-fit rounded-lg border border-zinc-300 px-4 py-2 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
-      >
-        Back to Home
-      </Link> */}
+          <p className="text-xs text-[#989897] text-center max-w-[380px] mx-auto leading-5">
+            uidodo (stylized as UI Dodo, pronounced “widodo” in Indonesian) is a
+            collection of interactive UI components built with JavaScript and
+            styled using Tailwind CSS, designed for creating modern, responsive
+            applications.
+            <Link href="/about" className="underline ml-1">
+              Read more
+            </Link>
+          </p>
+        </nav>
+      </div>
     </main>
   );
 }
