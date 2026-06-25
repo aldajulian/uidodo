@@ -334,7 +334,7 @@ const PulsingIndicator = () => (
     animate={{
       // fade in from a circle (height === width) and grow into the pill, looping
       opacity: [0, 1, 1, 0],
-      height: [PILLS.width, PILLS.height, PILLS.height, PILLS.height],
+      height: [PILLS.height, PILLS.height, PILLS.height],
       filter: [
         "brightness(1.5)",
         "brightness(1.25)",
@@ -343,7 +343,7 @@ const PulsingIndicator = () => (
       ],
     }}
     transition={{
-      duration: 3,
+      duration: 2.6,
       times: [0, 0.25, 0.85, 1],
       repeat: Infinity,
       ease: "easeInOut",

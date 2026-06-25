@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useAnimate } from "motion/react";
+import { useAnimate, motion } from "motion/react";
 
 const MentariIcon = () => {
   const [scope, animate] = useAnimate();
@@ -45,29 +45,29 @@ const MentariIcon = () => {
           ],
         ]);
 
-        // Hold
-        await new Promise((r) => setTimeout(r, 1000));
+        // // Hold
+        // await new Promise((r) => setTimeout(r, 1000));
 
-        // Wrapper rotates then scales to 0
-        await animate(
-          scope.current,
-          { rotate: 90, scale: 0 },
-          { duration: 0.5, ease: "easeIn" },
-        );
-        // Reset instantly
-        await animate([
-          [
-            scope.current,
-            { rotate: 90, scale: 0 },
-            { duration: 0.5, ease: "easeIn" },
-          ],
-          [".lg-1", { width: 40, rotate: 0 }, { at: "<", duration: 0 }],
-          [".lg-2", { width: 40, rotate: 0 }, { at: "<", duration: 0 }],
-          [".lg-3", { width: 40, rotate: 0 }, { at: "<", duration: 0 }],
-        ]);
+        // // Wrapper rotates then scales to 0
+        // await animate(
+        //   scope.current,
+        //   { rotate: 90, scale: 0 },
+        //   { duration: 0.5, ease: "easeIn" },
+        // );
+        // // Reset instantly
+        // await animate([
+        //   [
+        //     scope.current,
+        //     { rotate: 90, scale: 0 },
+        //     { duration: 0.5, ease: "easeIn" },
+        //   ],
+        //   [".lg-1", { width: 40, rotate: 0 }, { at: "<", duration: 0 }],
+        //   [".lg-2", { width: 40, rotate: 0 }, { at: "<", duration: 0 }],
+        //   [".lg-3", { width: 40, rotate: 0 }, { at: "<", duration: 0 }],
+        // ]);
 
-        // Brief gap before restart
-        await new Promise((r) => setTimeout(r, 1000));
+        // // Brief gap before restart
+        // await new Promise((r) => setTimeout(r, 1000));
       }
     };
 
@@ -79,24 +79,28 @@ const MentariIcon = () => {
   }, []);
 
   return (
-    <div
+    <motion.div
       ref={scope}
-      className="flex items-center justify-center aspect-square"
+      whileTap="tapped"
+      className="relative h-27.5 w-10 flex items-center justify-center aspect-square"
       style={{ opacity: 0 }}
     >
-      <div
+      <motion.div
         className="lg-1 absolute rounded-full bg-orange-400"
+        variants={{ tapped: { scale: 1.3 } }}
         style={{ width: 40, height: 40 }}
       />
-      <div
+      <motion.div
         className="lg-2 absolute rounded-full bg-orange-400"
+        variants={{ tapped: { scale: 1.3 } }}
         style={{ width: 40, height: 40 }}
       />
-      <div
+      <motion.div
         className="lg-3 absolute rounded-full bg-orange-400"
+        variants={{ tapped: { scale: 1.3 } }}
         style={{ width: 40, height: 40 }}
       />
-    </div>
+    </motion.div>
   );
 };
 

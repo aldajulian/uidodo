@@ -141,10 +141,10 @@ export function BrightMascot({
         // travel relative to the socket stays small enough to stay inside it.
         const ux = dx / dist;
         const uy = dy / dist;
-        pillX.set(ux * followStrength * 0.7);
-        pillY.set(uy * followStrength * 0.7);
-        eyeX.set(ux * followStrength * 1.5);
-        eyeY.set(uy * followStrength * 1.5);
+        pillX.set(ux * followStrength * 15);
+        pillY.set(uy * followStrength * 15);
+        eyeX.set(10);
+        eyeY.set(10);
       }
     };
 
@@ -253,14 +253,28 @@ export function BrightMascot({
             }
           >
             <motion.g style={{ x: sPillX, y: sPillY }}>
-              <rect x="34" y="51" width="32" height="51" rx="16" fill="black" />
-              <rect x="88" y="51" width="32" height="51" rx="16" fill="black" />
+              <rect
+                x="42"
+                y="51"
+                width="32"
+                height="48"
+                rx="16"
+                fill="#262626"
+              />
+              <rect
+                x="92"
+                y="51"
+                width="32"
+                height="48"
+                rx="16"
+                fill="#262626"
+              />
             </motion.g>
             <motion.g style={{ x: sEyeX, y: sEyeY }}>
               {/* Irises centred in their sockets (x 50 / 104) so the gaze
                   reaches equally far left and right. */}
-              <ellipse cx="50" cy="64" rx="7.46667" ry="7" fill="#D9D9D9" />
-              <circle cx="104" cy="64" r="7" fill="#D9D9D9" />
+              <circle cx="58" cy="67" r="7" fill="#D9D9D9" />
+              <circle cx="108" cy="67" r="7" fill="#D9D9D9" />
             </motion.g>
           </motion.g>
           <defs>
