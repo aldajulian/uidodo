@@ -34,6 +34,8 @@ type BrightMascotProps = {
   magnetic?: boolean;
   /** Irises track the cursor inside their sockets. */
   follow?: boolean;
+  /** Mascot shrinks as the cursor approaches. */
+  shrink?: boolean;
   /** Rendered width in px; height follows the 167:224 aspect ratio. */
   width?: number;
   className?: string;
@@ -45,6 +47,10 @@ type BrightMascotProps = {
   magneticTilt?: number;
   /** Iris travel toward the cursor, in viewBox units (clamped to the socket). */
   followStrength?: number;
+  /** Cursor distance (px) at which shrinking begins. */
+  shrinkRadius?: number;
+  /** Scale when the cursor is directly on the mascot (0–1). */
+  shrinkMin?: number;
 };
 
 const RATIO = 224 / 167;
@@ -52,12 +58,15 @@ const RATIO = 224 / 167;
 export function BrightMascot({
   magnetic = false,
   follow = false,
+  shrink = false,
   width = 167,
   className,
   magneticRadius = 170,
   magneticStrength = 10,
   magneticTilt = 8,
   followStrength = 5,
+  shrinkRadius = 200,
+  shrinkMin = 0.72,
 }: BrightMascotProps) {
   const uid = useId().replace(/:/g, "");
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -67,6 +76,7 @@ export function BrightMascot({
   const bodyX = useMotionValue(0);
   const bodyY = useMotionValue(0);
   const bodyRot = useMotionValue(0);
+  const bodyScale = useMotionValue(1);
   const pillX = useMotionValue(0);
   const pillY = useMotionValue(0);
   const eyeX = useMotionValue(0);
@@ -79,6 +89,11 @@ export function BrightMascot({
     stiffness: 200,
     damping: 18,
     mass: 0.5,
+  });
+  const sBodyScale = useSpring(bodyScale, {
+    stiffness: 180,
+    damping: 22,
+    mass: 0.6,
   });
   const sPillX = useSpring(pillX, { stiffness: 300, damping: 24, mass: 0.4 });
   const sPillY = useSpring(pillY, { stiffness: 300, damping: 24, mass: 0.4 });
@@ -97,10 +112,11 @@ export function BrightMascot({
   };
 
   useEffect(() => {
-    if (reduce || (!magnetic && !follow)) {
+    if (reduce || (!magnetic && !follow && !shrink)) {
       bodyX.set(0);
       bodyY.set(0);
       bodyRot.set(0);
+      bodyScale.set(1);
       pillX.set(0);
       pillY.set(0);
       eyeX.set(0);
@@ -135,16 +151,25 @@ export function BrightMascot({
         }
       }
 
+      if (shrink) {
+        if (dist < shrinkRadius) {
+          const prox = (shrinkRadius - dist) / shrinkRadius; // 0..1
+          bodyScale.set(1 - prox * (1 - shrinkMin));
+        } else {
+          bodyScale.set(1);
+        }
+      }
+
       if (follow) {
         // The eyes look at the cursor in every direction: the whole socket
         // shifts toward it, and the irises lead a little further. The iris
         // travel relative to the socket stays small enough to stay inside it.
         const ux = dx / dist;
         const uy = dy / dist;
-        pillX.set(ux * followStrength * 15);
-        pillY.set(uy * followStrength * 15);
-        eyeX.set(10);
-        eyeY.set(10);
+        pillX.set(ux * followStrength * 1.8);
+        pillY.set(uy * followStrength * 1.8);
+        eyeX.set(ux * followStrength * 2.8);
+        eyeY.set(uy * followStrength * 2.8);
       }
     };
 
@@ -152,6 +177,7 @@ export function BrightMascot({
       bodyX.set(0);
       bodyY.set(0);
       bodyRot.set(0);
+      bodyScale.set(1);
       pillX.set(0);
       pillY.set(0);
       eyeX.set(0);
@@ -167,14 +193,18 @@ export function BrightMascot({
   }, [
     magnetic,
     follow,
+    shrink,
     reduce,
     magneticRadius,
     magneticStrength,
     magneticTilt,
     followStrength,
+    shrinkRadius,
+    shrinkMin,
     bodyX,
     bodyY,
     bodyRot,
+    bodyScale,
     pillX,
     pillY,
     eyeX,
@@ -194,6 +224,7 @@ export function BrightMascot({
         x: sBodyX,
         y: sBodyY,
         rotate: sBodyRot,
+        scale: sBodyScale,
         // Pivot near the lower body so the tilt reads as a lean, not a spin.
         transformOrigin: "50% 78%",
         width,

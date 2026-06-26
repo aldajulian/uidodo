@@ -330,10 +330,10 @@ const BatteryView = ({ show, setShow, lowPowerMode, setLowPowerMode }) => {
 
 const PulsingIndicator = () => (
   <motion.div
-    initial={{ opacity: 0, height: PILLS.width }}
+    initial={{ opacity: 0.6, height: PILLS.width }}
     animate={{
       // fade in from a circle (height === width) and grow into the pill, looping
-      opacity: [0, 1, 1, 0],
+      opacity: [1, 1, 0.6],
       height: [PILLS.height, PILLS.height, PILLS.height],
       filter: [
         "brightness(1.5)",

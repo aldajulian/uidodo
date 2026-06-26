@@ -25,7 +25,7 @@ export default function Home() {
           About
         </Link>
       </header>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-4 px-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-4 px-4 pb-4">
         <div className="relative item aspect-[0.88] select-none bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl">
           <div className="flex items-center justify-center aspect-square w-full origin-center max-sm:scale-[0.8]">
             <UIdodo size={280} />
@@ -65,7 +65,7 @@ export default function Home() {
         </div>
         <div className="relative item aspect-[0.88] select-none bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl">
           <div className="flex items-center justify-center aspect-square w-full">
-            <BrightMascot magnetic follow width={100} />
+            <BrightMascot magnetic follow shrink width={100} />
           </div>
           <div className="info py-4 p-5 absolute bottom-0">
             <p>
@@ -93,10 +93,14 @@ export default function Home() {
         <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
         <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
         <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
-        <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
-        <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
-        <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
-        <div className="item aspect-[0.88] bg-[#F4F3F1] dark:bg-neutral-900 rounded-xl"></div>
+      </div>
+      <div className="footer text-center text-neutral-400 pb-4">
+        <p className="text-xs">
+          Made by{" "}
+          <Link href="https://aldajulian.com" className="text-underline">
+            Alda Julian
+          </Link>
+        </p>
       </div>
     </main>
   );
